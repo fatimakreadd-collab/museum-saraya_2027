@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>مرشد متحف السرايا الحمراء الذكي — المتحف الوطني الليبي</title>
+    <meta name="description" content="مرشد سياحي ذكي لمتحف السرايا الحمراء في طرابلس، ليبيا. اكتشف 4 طوابق من التاريخ والحضارة الليبية.">
+
+    <!-- ═══════════════ PWA ═══════════════ -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2D1F15">
+    <meta name="application-name" content="السرايا الحمراء">
+
+    <!-- iOS PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="السرايا الحمراء">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon-180.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="images/icons/apple-touch-icon-167.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="images/icons/apple-touch-icon-152.png">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16.png">
+
+    <!-- Open Graph (لما تشارك الرابط) -->
+    <meta property="og:title" content="مرشد متحف السرايا الحمراء">
+    <meta property="og:description" content="مرشدك الذكي لاستكشاف المتحف الوطني الليبي">
+    <meta property="og:image" content="images/icons/icon-512.png">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- زر القائمة للجوال (يظهر فقط على الشاشات الصغيرة) -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="افتح القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+    </button>
+
+    <!-- خلفية شفافة وراء الشريط الجانبي على الجوال -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         الشريط الجانبي (يمين، RTL)
+         ═══════════════════════════════════════════════════════════════ -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 56 L60 56" stroke-linecap="round"/>
+                    <path d="M8 56 L8 28 M16 56 L16 28 M24 56 L24 28 M32 56 L32 28 M40 56 L40 28 M48 56 L48 28 M56 56 L56 28"/>
+                    <path d="M4 28 L60 28 L60 24 L4 24 Z" fill="currentColor"/>
+                    <path d="M32 4 L4 24 L60 24 Z" fill="currentColor" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>مرشد السرايا الحمراء</h1>
+                <p>مساعدك الذكي لاستكشاف المتحف</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#home" class="nav-item active" data-view="home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#floors" class="nav-item" data-view="floors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13M9 21V12h6v9"/></svg>
+                <span>الطوابق والمرافق</span>
+            </a>
+            <a href="#exhibits" class="nav-item" data-view="exhibits">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18M5 6h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"/></svg>
+                <span>التحف والمقتنيات</span>
+            </a>
+            <a href="#map" class="nav-item" data-view="map">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>خريطة المتحف</span>
+            </a>
+            <a href="#about" class="nav-item" data-view="about">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <span>عن المتحف</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-decor">
+            <svg viewBox="0 0 200 100" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25">
+                <path d="M20 80 L20 50 L30 50 L30 30 L40 30 L40 50 L60 50 L60 80"/>
+                <path d="M70 80 L70 40 Q80 30 90 40 L90 80"/>
+                <path d="M100 80 L100 50 L110 50 L110 30 L120 30 L120 50 L140 50 L140 80"/>
+                <path d="M150 80 L150 40 Q160 30 170 40 L170 80"/>
+                <path d="M0 88 L200 88"/>
+            </svg>
+        </div>
+
+        <button class="chat-toggle-btn" id="chatToggleBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <span>اسأل المرشد الذكي</span>
+        </button>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         منطقة المحتوى الرئيسية
+         ═══════════════════════════════════════════════════════════════ -->
+    <main class="main-content">
+
+        <!-- ╔═══════════════ الصفحة الرئيسية ═══════════════╗ -->
+        <section class="view view-home active" id="view-home">
+            <div class="hero">
+                <div class="hero-image">
+                    <img src="images/hero-saraya.jpg" alt="متحف السرايا الحمراء">
+                    <div class="hero-overlay"></div>
+                </div>
+
+                <div class="hero-content">
+                    <div class="hero-badge">المتحف الوطني الليبي</div>
+                    <h2 class="hero-title">مرشد <span class="accent">السرايا الحمراء</span> الذكي</h2>
+                    <p class="hero-subtitle">اكتشف تاريخنا، تراثنا، وحضارتنا<br>في رحلة ذكية بسهولة وسرعة</p>
+                    <div class="hero-divider">
+                        <span class="ornament">❋ ❋ ❋</span>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn-primary" onclick="navigate('floors')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/></svg>
+                            ابدأ الجولة
+                        </button>
+                        <button class="btn-secondary" onclick="openChat()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                            اسأل المرشد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13M9 21V12h6v9"/></svg>
+                    </div>
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">طوابق</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+                    </div>
+                    <div class="stat-value">47</div>
+                    <div class="stat-label">قاعة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10l1 13H6L7 4zM9 4v0a3 3 0 016 0v0"/></svg>
+                    </div>
+                    <div class="stat-value" id="stat-artifacts">17</div>
+                    <div class="stat-label">تحفة أثرية</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22V12l10-8 10 8v10h-7v-7H9v7z"/></svg>
+                    </div>
+                    <div class="stat-value" id="stat-sections">6</div>
+                    <div class="stat-label">قسم تاريخي</div>
+                </div>
+            </div>
+
+            <!-- استكشاف سريع -->
+            <div class="section-header">
+                <h3>استكشف الطوابق</h3>
+                <p>كل طابق يحكي قصة من تاريخ ليبيا العريق</p>
+            </div>
+
+            <div class="floor-tiles">
+                <button class="floor-tile" data-floor="1" onclick="filterByFloor(1)">
+                    <div class="floor-tile-num">1</div>
+                    <div class="floor-tile-content">
+                        <h4>الطابق الأول</h4>
+                        <p>عصور ما قبل التاريخ والحضارة الإغريقية والرومانية</p>
+                    </div>
+                </button>
+                <button class="floor-tile" data-floor="2" onclick="filterByFloor(2)">
+                    <div class="floor-tile-num">2</div>
+                    <div class="floor-tile-content">
+                        <h4>الطابق الثاني</h4>
+                        <p>العصر الروماني المتقدم والحضارة البيزنطية</p>
+                    </div>
+                </button>
+                <button class="floor-tile" data-floor="3" onclick="filterByFloor(3)">
+                    <div class="floor-tile-num">3</div>
+                    <div class="floor-tile-content">
+                        <h4>الطابق الثالث</h4>
+                        <p>التراث الإسلامي والأزياء التقليدية الليبية</p>
+                    </div>
+                </button>
+                <button class="floor-tile" data-floor="4" onclick="filterByFloor(4)">
+                    <div class="floor-tile-num">4</div>
+                    <div class="floor-tile-content">
+                        <h4>الطابق الرابع</h4>
+                        <p>الجهاد الليبي والتنوع الطبيعي والمقهى</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- قطع مميّزة -->
+            <div class="section-header">
+                <h3>قطع مميّزة</h3>
+                <p>كنوز أثرية فريدة لا تفوّت زيارتها</p>
+            </div>
+
+            <div class="featured-grid" id="featuredGrid">
+                <!-- يُحقن من JavaScript -->
+            </div>
+        </section>
+
+        <!-- ╔═══════════════ صفحة الطوابق ═══════════════╗ -->
+        <section class="view view-floors" id="view-floors">
+            <div class="page-header">
+                <h2>الطوابق والمرافق</h2>
+                <p>تصفّح المتحف طابقاً طابقاً</p>
+            </div>
+
+            <div class="floor-selector">
+                <button class="floor-btn active" data-floor="1" onclick="selectFloor(1)">
+                    <span class="floor-num">1</span>
+                    <span class="floor-name">الأول</span>
+                </button>
+                <button class="floor-btn" data-floor="2" onclick="selectFloor(2)">
+                    <span class="floor-num">2</span>
+                    <span class="floor-name">الثاني</span>
+                </button>
+                <button class="floor-btn" data-floor="3" onclick="selectFloor(3)">
+                    <span class="floor-num">3</span>
+                    <span class="floor-name">الثالث</span>
+                </button>
+                <button class="floor-btn" data-floor="4" onclick="selectFloor(4)">
+                    <span class="floor-num">4</span>
+                    <span class="floor-name">الرابع</span>
+                </button>
+                <button class="floor-btn" data-floor="0" onclick="selectFloor(0)">
+                    <span class="floor-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></span>
+                    <span class="floor-name">المرافق</span>
+                </button>
+            </div>
+
+            <div class="floor-content" id="floorContent">
+                <!-- يُحقن من JavaScript -->
+            </div>
+        </section>
+
+        <!-- ╔═══════════════ صفحة المعروضات الكاملة ═══════════════╗ -->
+        <section class="view view-exhibits" id="view-exhibits">
+            <div class="page-header">
+                <h2>التحف والمقتنيات</h2>
+                <p>جميع القطع الأثرية في المتحف</p>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" class="search-input" id="exhibitsSearch" placeholder="ابحث عن قطعة أثرية...">
+                <select class="filter-select" id="exhibitsType">
+                    <option value="">جميع الأنواع</option>
+                    <option value="تحفة">تحف أثرية</option>
+                    <option value="قسم">أقسام</option>
+                    <option value="ركن تفاعلي">أركان تفاعلية</option>
+                    <option value="مجسم تراثي">مجسمات تراثية</option>
+                </select>
+                <select class="filter-select" id="exhibitsFloor">
+                    <option value="">جميع الطوابق</option>
+                    <option value="1">الطابق الأول</option>
+                    <option value="2">الطابق الثاني</option>
+                    <option value="3">الطابق الثالث</option>
+                    <option value="4">الطابق الرابع</option>
+                </select>
+            </div>
+
+            <div class="exhibits-grid" id="exhibitsGrid">
+                <!-- يُحقن من JavaScript -->
+            </div>
+        </section>
+
+        <!-- ╔═══════════════ صفحة تفاصيل التحفة ═══════════════╗ -->
+        <section class="view view-detail" id="view-detail">
+            <button class="back-btn" onclick="goBack()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span>العودة</span>
+            </button>
+            <div id="detailContent"></div>
+        </section>
+
+        <!-- ╔═══════════════ خريطة المتحف ═══════════════╗ -->
+        <section class="view view-map" id="view-map">
+            <div class="page-header">
+                <h2>خريطة المتحف</h2>
+                <p>تنظيم القاعات والأقسام في كل طابق</p>
+            </div>
+
+            <div class="map-grid">
+                <div class="map-floor">
+                    <h3>الطابق الأول</h3>
+                    <div class="map-sections">
+                        <div class="map-section">عصور ما قبل التاريخ</div>
+                        <div class="map-section">الحضارة الإغريقية</div>
+                        <div class="map-section">الحضارة الرومانية</div>
+                        <div class="map-section">القبائل الليبية</div>
+                    </div>
+                    <div class="map-facilities">
+                        <span>🛗 مصعد</span>
+                        <span>🚻 دورات مياه</span>
+                    </div>
+                </div>
+                <div class="map-floor">
+                    <h3>الطابق الثاني</h3>
+                    <div class="map-sections">
+                        <div class="map-section">العصر الروماني (2A)</div>
+                        <div class="map-section">العصر البيزنطي (2B)</div>
+                        <div class="map-section">الإمبراطور سبتيموس</div>
+                    </div>
+                    <div class="map-facilities">
+                        <span>🛗 مصعد</span>
+                    </div>
+                </div>
+                <div class="map-floor">
+                    <h3>الطابق الثالث</h3>
+                    <div class="map-sections">
+                        <div class="map-section">التراث الإسلامي (3A)</div>
+                        <div class="map-section">قاعة التلاوات</div>
+                        <div class="map-section">الزي الليبي</div>
+                        <div class="map-section">البيت الغدامسي</div>
+                    </div>
+                    <div class="map-facilities">
+                        <span>🛗 مصعد</span>
+                        <span>🎤 قاعة المؤتمرات</span>
+                    </div>
+                </div>
+                <div class="map-floor">
+                    <h3>الطابق الرابع</h3>
+                    <div class="map-sections">
+                        <div class="map-section">الجهاد الليبي (4B)</div>
+                        <div class="map-section">التنوع الطبيعي (4A)</div>
+                        <div class="map-section">قاعة الطيور</div>
+                    </div>
+                    <div class="map-facilities">
+                        <span>🛗 مصعد</span>
+                        <span>☕ المقهى</span>
+                        <span>🚻 دورات مياه</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ╔═══════════════ عن المتحف ═══════════════╗ -->
+        <section class="view view-about" id="view-about">
+            <div class="page-header">
+                <h2>عن المتحف</h2>
+            </div>
+            <div class="about-content">
+                <p class="lead">
+                    <strong>متحف السرايا الحمراء</strong> هو المتحف الوطني الليبي، أحد أهم المعالم التاريخية في مدينة طرابلس،
+                    ويقع قرب ميدان الشهداء والمدينة القديمة. يضم المتحف <strong>4 طوابق</strong> و<strong>47 قاعة</strong>
+                    تستعرض حضارات ليبيا عبر آلاف السنين، من عصور ما قبل التاريخ والممالك القديمة، إلى العصرين الإغريقي والروماني،
+                    مروراً بالحضارة البيزنطية والعصر الإسلامي، وصولاً إلى الجهاد الليبي الحديث.
+                </p>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h4>📍 الموقع</h4>
+                        <p>طرابلس، السرايا الحمراء<br>قرب ميدان الشهداء والمدينة القديمة</p>
+                    </div>
+                    <div class="about-card">
+                        <h4>🕐 ساعات العمل</h4>
+                        <p>من الأحد إلى الخميس<br>08:30 - 16:30</p>
+                    </div>
+                    <div class="about-card">
+                        <h4>🎟️ التذاكر</h4>
+                        <p>تذكرة دخول رمزية للزوار<br>مجاناً للطلاب وكبار السن</p>
+                    </div>
+                    <div class="about-card">
+                        <h4>📞 التواصل</h4>
+                        <p>المتحف الوطني الليبي<br>طرابلس - ليبيا</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════ Footer ═══════════════ -->
+        <footer class="footer">
+            <div class="footer-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <div><strong>ساعات العمل</strong><br>08:30 - 16:30</div>
+            </div>
+            <div class="footer-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div><strong>الموقع</strong><br>طرابلس - ليبيا</div>
+            </div>
+            <div class="footer-brand">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 56 L60 56" stroke-linecap="round"/>
+                    <path d="M8 56 L8 28 M16 56 L16 28 M24 56 L24 28 M32 56 L32 28 M40 56 L40 28 M48 56 L48 28 M56 56 L56 28"/>
+                    <path d="M4 28 L60 28 L60 24 L4 24 Z" fill="currentColor"/>
+                    <path d="M32 4 L4 24 L60 24 Z" fill="currentColor" stroke-linejoin="round"/>
+                </svg>
+                <strong>المتحف الوطني الليبي - السرايا الحمراء</strong>
+            </div>
+            <div class="footer-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg>
+                <div><strong>التذاكر</strong><br>احجز تذكرتك</div>
+            </div>
+            <div class="footer-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0118 0v6M21 19a2 2 0 01-2 2h-1v-6h3z"/></svg>
+                <div><strong>تواصل معنا</strong><br>نحن هنا لمساعدتك</div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         الروبوت المرشد العائم (يظهر في كل الصفحات)
+         ═══════════════════════════════════════════════════════════════ -->
+    <button class="mascot-float" id="mascotFloat" aria-label="افتح المرشد الذكي">
+        <span class="mascot-tooltip">
+            <span class="tooltip-arrow"></span>
+            مرحباً! 👋 اضغط واسألني
+        </span>
+        <div class="mascot-target"></div>
+        <div class="mascot-pulse"></div>
+    </button>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         لوحة الشات (تنفتح من اليسار)
+         ═══════════════════════════════════════════════════════════════ -->
+    <aside class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <div class="chat-title">
+                <div class="chat-avatar mascot-avatar-target">
+                </div>
+                <div>
+                    <h3 id="chatTitle">اسأل المرشد الذكي</h3>
+                    <p id="chatSubtitle">أهلاً، أسعد بخدمتك 🌹</p>
+                </div>
+            </div>
+            <div class="chat-actions">
+                <!-- زر اختيار اللغة -->
+                <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()" title="تبديل اللغة / Switch language">
+                    <span id="langLabel">AR</span>
+                </button>
+                <button class="chat-close" onclick="closeChat()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg msg-bot">
+                <div class="msg-content">
+                    أهلاً وسهلاً بك في متحف السرايا الحمراء! 🌟<br>
+                    أنا مرشدك الذكي. اسألني عن أي قطعة أثرية، قسم تاريخي، أو مرفق داخل المتحف،
+                    وسأرشدك إلى مكانها وأخبرك بقصتها.
+                </div>
+            </div>
+            <div class="msg msg-bot">
+                <div class="msg-content">
+                    <strong>جرّب مثلاً:</strong>
+                    <div class="chat-suggestions">
+                        <button onclick="askBot('وين نلقى سبتيموس سيفيروس؟')">وين نلقى سبتيموس سيفيروس؟</button>
+                        <button onclick="askBot('أخبرني عن مومياء وان مهيجاج')">مومياء وان مهيجاج</button>
+                        <button onclick="askBot('الصدرة الليبية')">الصدرة الليبية</button>
+                        <button onclick="askBot('وين المقهى؟')">وين المقهى؟</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form class="chat-input-bar" id="chatForm">
+            <!-- زر رفع الصورة (يفتح اختيار ملف) -->
+            <input type="file" id="imageInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event)">
+            <button type="button" class="chat-image-btn" onclick="document.getElementById('imageInput').click()" title="إرسال صورة / Send image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+                    <path d="M21 15l-5-5L5 21"/>
+                </svg>
+            </button>
+            <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." autocomplete="off">
+            <button type="submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+        </form>
+    </aside>
+
+    <!-- البيانات والمنطق -->
+    <script src="data.js"></script>
+    <script src="mascot.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

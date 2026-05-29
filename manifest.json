@@ -1,0 +1,68 @@
+{
+  "name": "مرشد متحف السرايا الحمراء",
+  "short_name": "السرايا الحمراء",
+  "description": "مرشدك الذكي لاستكشاف المتحف الوطني الليبي — 4 طوابق، 47 قاعة، آلاف السنين من التاريخ.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF1E3",
+  "theme_color": "#2D1F15",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["education", "travel", "lifestyle"],
+  "icons": [
+    {
+      "src": "images/icons/icon-48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "اسأل المرشد الذكي",
+      "short_name": "اسأل",
+      "description": "افتح الشات بوت مباشرة",
+      "url": "./index.html#chat",
+      "icons": [{ "src": "images/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "تصفّح القطع الأثرية",
+      "short_name": "التحف",
+      "description": "اعرض جميع القطع",
+      "url": "./index.html#exhibits",
+      "icons": [{ "src": "images/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
